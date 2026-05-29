@@ -1,0 +1,537 @@
+/* ====================================================
+   Strawberry Detection — 日本 B2B SaaS 风格主题
+   主色：深蓝（信赖感）/ 辅色：深绿（农业感）
+   配色参考：freee / SmartHR / サイボウズ
+   ==================================================== */
+
+:root {
+  /* 主色系（蓝） */
+  --primary: #1976D2;
+  --primary-dark: #1565C0;
+  --primary-light: #E3F2FD;
+
+  /* 辅色（绿，农业感） */
+  --accent: #2E7D32;
+  --accent-dark: #1B5E20;
+  --accent-light: #E8F5E9;
+
+  /* 状态色 */
+  --success: #2E7D32;
+  --warning: #F57C00;
+  --error: #D32F2F;
+  --info: #0288D1;
+
+  /* 背景 */
+  --bg-primary: #F5F7FA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #FAFBFC;
+
+  /* 文字 */
+  --text-primary: #1A2027;
+  --text-secondary: #4A5560;
+  --text-tertiary: #8090A0;
+
+  /* 边框 */
+  --border: #E0E5EC;
+  --border-strong: #C5CBD3;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+
+  /* Element Plus 主色覆盖 */
+  --el-color-primary: #1976D2;
+  --el-color-primary-light-3: #5497DF;
+  --el-color-primary-light-5: #8CB7E7;
+  --el-color-primary-light-7: #C4D6EF;
+  --el-color-primary-light-8: #DBE6F4;
+  --el-color-primary-light-9: #ECEFF7;
+  --el-color-primary-dark-2: #145FB0;
+}
+
+/* ====================================================
+   ダークモード (Dark Mode) — B2B 抑え目コントラスト
+   トリガー: <html class="dark">
+   ==================================================== */
+:root.dark {
+  /* 主色系（明るめのブルー、暗背景に映える） */
+  --primary: #42A5F5;
+  --primary-dark: #1E88E5;
+  --primary-light: rgba(66, 165, 245, 0.15);
+
+  /* 辅色（緑） */
+  --accent: #66BB6A;
+  --accent-dark: #4CAF50;
+  --accent-light: rgba(102, 187, 106, 0.15);
+
+  /* 状态色（暗背景用に少し明るく） */
+  --success: #66BB6A;
+  --warning: #FFA726;
+  --error: #EF5350;
+  --info: #29B6F6;
+
+  /* 背景 */
+  --bg-primary: #0F1419;
+  --bg-card: #1A2027;
+  --bg-subtle: #161C22;
+
+  /* 文字 */
+  --text-primary: #E1E7EE;
+  --text-secondary: #B0BAC5;
+  --text-tertiary: #8090A0;
+
+  /* 边框 */
+  --border: #2A3540;
+  --border-strong: #3A4550;
+
+  /* 阴影（暗背景では強めに） */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.4);
+
+  /* Element Plus 主色覆盖（dark 変体） */
+  --el-color-primary: #42A5F5;
+  --el-color-primary-light-3: #1E88E5;
+  --el-color-primary-light-5: #1976D2;
+  --el-color-primary-light-7: #1565C0;
+  --el-color-primary-light-8: #0D47A1;
+  --el-color-primary-light-9: #082C66;
+  --el-color-primary-dark-2: #64B5F6;
+
+  /* Element Plus 共通背景/テキスト override（dark CSS は最初に読み込み、後勝ち） */
+  --el-bg-color: #1A2027;
+  --el-bg-color-page: #0F1419;
+  --el-bg-color-overlay: #1A2027;
+  --el-text-color-primary: #E1E7EE;
+  --el-text-color-regular: #B0BAC5;
+  --el-text-color-secondary: #8090A0;
+  --el-text-color-placeholder: #607080;
+  --el-text-color-disabled: #4A5560;
+  --el-border-color: #2A3540;
+  --el-border-color-light: #2A3540;
+  --el-border-color-lighter: #232E38;
+  --el-border-color-extra-light: #1F2830;
+  --el-border-color-dark: #3A4550;
+  --el-border-color-darker: #4A5560;
+  --el-fill-color: #232E38;
+  --el-fill-color-light: #1F2830;
+  --el-fill-color-lighter: #1A2027;
+  --el-fill-color-extra-light: #161C22;
+  --el-fill-color-dark: #2A3540;
+  --el-fill-color-darker: #3A4550;
+  --el-fill-color-blank: #1A2027;
+  --el-mask-color: rgba(0, 0, 0, 0.7);
+  --el-mask-color-extra-light: rgba(0, 0, 0, 0.3);
+  --el-box-shadow: 0 12px 32px 4px rgba(0,0,0,0.36), 0 8px 20px rgba(0,0,0,0.4);
+  --el-box-shadow-light: 0 0 12px rgba(0,0,0,0.3);
+  --el-box-shadow-lighter: 0 0 6px rgba(0,0,0,0.25);
+  --el-box-shadow-dark: 0 16px 48px 16px rgba(0,0,0,0.5), 0 12px 32px rgba(0,0,0,0.5);
+
+  /* Element Plus state color light variants for dark mode */
+  --el-color-success-light-9: rgba(102, 187, 106, 0.1);
+  --el-color-warning-light-9: rgba(255, 167, 38, 0.1);
+  --el-color-danger-light-9: rgba(239, 83, 80, 0.1);
+  --el-color-error-light-9: rgba(239, 83, 80, 0.1);
+  --el-color-info-light-9: rgba(41, 182, 246, 0.1);
+}
+
+/* テーマ切り替え時のスムーズなトランジション */
+html, body, #app {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.card, .el-card, .el-dialog, .el-message-box, .el-drawer,
+.el-menu, .el-dropdown-menu, .el-popper, .el-input__wrapper,
+.el-select, .el-table, .el-table tr, .el-table th, .el-table td {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, html, #app {
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo',
+    'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  height: 100%;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 页面容器 — 信息密度提升 */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+/* 卡片 — 减少 padding 提升密度 */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--primary);
+}
+
+/* 数字 / 金额用等宽字体 */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* h2 / h3 紧凑化 */
+h2 { font-size: 18px; margin: 0 0 4px 0; font-weight: 600; }
+h3 { font-size: 15px; margin: 0 0 8px 0; font-weight: 600; }
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 0 0 16px 0;
+}
+
+/* 打印样式 — 日本企业必备 */
+@media print {
+  /* 印刷時は常に light モードで出す */
+  body, html { background: white !important; color: #1A2027 !important; }
+  .no-print, header, .footer, .health-indicators, .user-area, .action-bar,
+  el-button, button { display: none !important; }
+  .card { border: 1px solid #999; box-shadow: none; page-break-inside: avoid; background: white !important; }
+  .page { max-width: 100%; padding: 0; }
+}
+
+/* ============================================
+   モバイル端 (< 768px) — レスポンシブ
+   ============================================ */
+@media (max-width: 767px) {
+  /* iOS で input zoom 防止のため 16px 以上を確保 */
+  body, html, #app { font-size: 14px; }
+
+  /* ページ余白を圧縮 */
+  .page {
+    padding: 10px 12px;
+    max-width: 100%;
+  }
+  .card {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+  }
+
+  h2 { font-size: 17px; }
+  h3 { font-size: 14px; }
+  .subtitle { font-size: 12px; margin: 0 0 10px 0; }
+
+  /* el-table を横スクロール可能に — 表が画面より広い場合用 */
+  .el-table {
+    width: 100% !important;
+  }
+
+  /* el-form inline がモバイルで隣接して伸びるのを防止 */
+  .el-form--inline .el-form-item {
+    display: block !important;
+    margin-right: 0 !important;
+    margin-bottom: 12px;
+    width: 100%;
+  }
+  .el-form--inline .el-form-item__content {
+    width: 100% !important;
+  }
+  /* スライダーをカード幅に追従 */
+  .el-slider {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* インライン style="width: ..." のスライダーを上書き */
+  .el-form--inline .el-form-item__content .el-slider[style*="width:"] {
+    width: 100% !important;
+  }
+
+  /* el-dialog はモバイルでほぼ全幅 */
+  .el-dialog {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    margin-top: 5vh !important;
+  }
+
+  /* el-message-box も同様 */
+  .el-message-box {
+    width: 92vw !important;
+    max-width: 360px !important;
+  }
+
+  /* el-descriptions: モバイルで縦並びに */
+  .el-descriptions__body .el-descriptions__table {
+    table-layout: auto !important;
+  }
+  .el-descriptions :deep(.el-descriptions__label),
+  .el-descriptions :deep(.el-descriptions__content) {
+    font-size: 12px;
+  }
+
+  /* page-header はモバイルで縦並び */
+  .page-header {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  /* el-pagination はモバイルで小さく */
+  .el-pagination {
+    flex-wrap: wrap;
+    justify-content: center !important;
+    gap: 4px;
+  }
+  .el-pagination .el-pagination__sizes,
+  .el-pagination .el-pagination__total {
+    display: none !important;
+  }
+
+  /* el-upload draggable をコンパクトに */
+  .el-upload-dragger {
+    padding: 24px 12px !important;
+  }
+}
+
+/* 横スクロール可能なテーブルラッパー（明示的に使う） */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-scroll .el-table {
+  min-width: 600px;
+}
+
+/* ====================================================
+   ダークモード — グローバル/スコープド両対応の上書き
+   (scoped CSS の data-v 属性に勝てるよう !important を使用)
+   ==================================================== */
+
+/* Home.vue — ヒーロー周りの明示的グラデーション */
+:root.dark .hero {
+  background: linear-gradient(135deg, #0F1419 0%, #15202A 50%, #0F1419 100%) !important;
+  border-bottom-color: var(--border) !important;
+}
+:root.dark .hero::before {
+  background: radial-gradient(circle, rgba(66, 165, 245, 0.10) 0%, transparent 70%) !important;
+}
+:root.dark .hero-tag {
+  background: rgba(66, 165, 245, 0.12) !important;
+  border-color: rgba(66, 165, 245, 0.25) !important;
+}
+
+/* Home.vue — モックアップ */
+:root.dark .mockup-frame {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+:root.dark .mockup-bar {
+  background: var(--bg-subtle) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+/* Home.vue — 信頼バンド */
+:root.dark .trust-chip {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--border) !important;
+}
+
+/* Home.vue — usecase / step-circle の白背景 */
+:root.dark .usecase {
+  background: var(--bg-card) !important;
+}
+:root.dark .step-circle {
+  background: var(--bg-card) !important;
+  box-shadow: 0 4px 14px rgba(66, 165, 245, 0.20) !important;
+}
+
+/* Home.vue — section-dark はそのままでも見える（既に暗背景） */
+/* section-alt も bg-primary を使っているので自動追従 */
+
+/* Element Plus テーブルの背景透過化（card 背景に合わせる） */
+:root.dark .el-table,
+:root.dark .el-table tr,
+:root.dark .el-table th.el-table__cell,
+:root.dark .el-table td.el-table__cell {
+  background-color: transparent;
+}
+:root.dark .el-table th.el-table__cell {
+  background-color: var(--bg-subtle);
+}
+:root.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+:root.dark .el-table__body tr:hover > td.el-table__cell {
+  background-color: rgba(66, 165, 245, 0.08) !important;
+}
+
+/* el-menu — ヘッダー横メニューがヘッダー背景と一致するように */
+:root.dark .el-menu--horizontal {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+:root.dark .el-menu--horizontal > .el-menu-item {
+  background-color: transparent !important;
+  color: var(--text-secondary) !important;
+}
+:root.dark .el-menu--horizontal > .el-menu-item.is-active {
+  color: var(--primary) !important;
+  border-bottom-color: var(--primary) !important;
+}
+:root.dark .el-menu--horizontal > .el-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  color: var(--primary) !important;
+}
+
+/* el-card */
+:root.dark .el-card {
+  background-color: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+/* el-tag のソフト背景 — 暗背景でも読めるよう調整 */
+:root.dark .el-tag {
+  --el-tag-bg-color: rgba(66, 165, 245, 0.15);
+  --el-tag-border-color: rgba(66, 165, 245, 0.3);
+}
+
+/* el-input / el-textarea / el-select の枠 */
+:root.dark .el-input__wrapper,
+:root.dark .el-textarea__inner {
+  background-color: var(--bg-subtle);
+  box-shadow: 0 0 0 1px var(--border) inset;
+}
+:root.dark .el-input__wrapper:hover,
+:root.dark .el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px var(--border-strong) inset;
+}
+:root.dark .el-input__wrapper.is-focus,
+:root.dark .el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--primary) inset;
+}
+
+/* el-button default の背景（dark に合わせる） */
+:root.dark .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):not(.is-text):not(.is-link) {
+  background-color: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+:root.dark .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):not(.is-text):not(.is-link):hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* el-dropdown-menu (ヘッダーのドロップダウン) */
+:root.dark .el-dropdown-menu {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+}
+:root.dark .el-dropdown-menu__item:not(.is-disabled):hover {
+  background-color: rgba(66, 165, 245, 0.1);
+  color: var(--primary);
+}
+
+/* el-drawer — モバイルドロワー */
+:root.dark .el-drawer {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* el-dialog / el-message-box の背景 */
+:root.dark .el-dialog,
+:root.dark .el-message-box {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+:root.dark .el-dialog__title,
+:root.dark .el-message-box__title {
+  color: var(--text-primary);
+}
+
+/* el-pagination */
+:root.dark .el-pagination button,
+:root.dark .el-pagination .el-pager li {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+}
+:root.dark .el-pagination .el-pager li.is-active {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+/* el-form-item label の色を暗背景でも読みやすく */
+:root.dark .el-form-item__label {
+  color: var(--text-secondary);
+}
+
+/* el-radio / el-checkbox の label */
+:root.dark .el-radio__label,
+:root.dark .el-checkbox__label {
+  color: var(--text-primary);
+}
+
+/* el-descriptions */
+:root.dark .el-descriptions__label {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-secondary) !important;
+}
+:root.dark .el-descriptions__content {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+:root.dark .el-descriptions--border .el-descriptions__body,
+:root.dark .el-descriptions--border .el-descriptions__table {
+  border-color: var(--border) !important;
+}
+:root.dark .el-descriptions--border .el-descriptions__cell {
+  border-color: var(--border) !important;
+}
+
+/* el-upload-dragger */
+:root.dark .el-upload-dragger {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+:root.dark .el-upload-dragger:hover {
+  border-color: var(--primary);
+}
+
+/* スクロールバー（WebKit）— 暗黒モード用 */
+:root.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+:root.dark ::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+:root.dark ::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+:root.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}

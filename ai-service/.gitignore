@@ -1,0 +1,27 @@
+# Python 虚拟环境
+venv/
+.venv/
+env/
+
+# 字节码 / 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 模型权重（大文件，不进 git）
+models/*.pt
+models/*.onnx
+models/*.engine
+!models/README.md
+
+# 测试 / 覆盖率
+htmlcov/
+.coverage
+coverage.xml
+
+# 环境
+.env
+*.local

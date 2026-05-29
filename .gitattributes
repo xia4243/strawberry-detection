@@ -1,0 +1,35 @@
+# 默认：自动规范化文本文件的换行符
+* text=auto eol=lf
+
+# Windows 批处理 / PowerShell 用 CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Shell 脚本必须 LF（含 mvnw）
+*.sh text eol=lf
+mvnw text eol=lf
+
+# 明确标记为二进制（不做换行符转换 / 不参与 diff）
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pt binary
+*.onnx binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.jar binary
+
+# GitHub Linguist — 让语言统计更准确
+# 把文档 / 配置不计入主语言统计
+*.md linguist-documentation
+docs/* linguist-documentation
+*.json linguist-generated=false
+
+# vendored 依赖不计入统计
+frontend/package-lock.json linguist-generated=true

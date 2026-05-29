@@ -1,0 +1,26 @@
+# 単体テスト用：インメモリ H2（dev の file-based H2 と分離）
+spring:
+  datasource:
+    url: jdbc:h2:mem:test;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+# JWT — テスト用ダミー（プロダクション値とは分離）
+jwt:
+  secret: dGVzdF9zZWNyZXRfNjRfYnl0ZXNfYmFzZTY0X2VuY29kZWRfa2V5X2RvX25vdF91c2VfaW5fcHJvZA==
+  expiration-ms: 3600000   # 1h for tests
+
+app:
+  ai-service:
+    base-url: http://localhost:9999   # ダミー、@MockBean で AiServiceClient を上書き
+    timeout-seconds: 5
+  storage:
+    upload-dir: ./build/test-uploads
+
+cors:
+  allowed-origins: http://localhost:5173

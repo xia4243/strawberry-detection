@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="b" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0%" stop-color="#FF7777"/>
+      <stop offset="60%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#1976D2"/>
+  <g transform="translate(32,38)">
+    <!-- 果实 -->
+    <path d="M -16 -4
+             C -16 -14, -8 -19, 0 -19
+             C 8 -19, 16 -14, 16 -4
+             C 16 13, 7 24, 0 24
+             C -7 24, -16 13, -16 -4 Z"
+          fill="url(#b)"/>
+    <!-- 种子 -->
+    <g fill="#FFEB3B">
+      <circle cx="-7" cy="-6" r="1.2"/>
+      <circle cx="6" cy="-5" r="1.2"/>
+      <circle cx="-3" cy="3" r="1.2"/>
+      <circle cx="7" cy="6" r="1.2"/>
+      <circle cx="-6" cy="11" r="1.2"/>
+      <circle cx="3" cy="15" r="1.2"/>
+    </g>
+    <!-- 叶子 -->
+    <path d="M -11 -15 L -4 -20 L 0 -16 L 4 -20 L 11 -15 L 6 -11 L 0 -13 L -6 -11 Z"
+          fill="#43A047"/>
+  </g>
+</svg>

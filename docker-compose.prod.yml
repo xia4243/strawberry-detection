@@ -1,0 +1,133 @@
+# 本番運用向け docker-compose
+# 開発用 docker-compose.yml との違い:
+# - secrets を .env から読み込み（コミットしない）
+# - MySQL 永続ボリューム + ヘルスチェック厳密化
+# - 全サービス restart: always
+# - nginx でフロント配信、:80/:443 公開
+# - リソース制限 (deploy.resources)
+#
+# 起動: docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
+# 停止: docker compose -f docker-compose.prod.yml down
+#
+# 必要な .env.prod の例:
+#   MYSQL_ROOT_PASSWORD=...
+#   MYSQL_USER=...
+#   MYSQL_PASSWORD=...
+#   JWT_SECRET=...   # openssl rand -base64 64 で生成
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: strawberry-mysql-prod
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: strawberry
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./backup/mysql:/var/backup
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - strawberry-net
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: strawberry-ai-prod
+    restart: always
+    environment:
+      MODEL_PATH: /app/models/best.pt
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./ai-service/models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - strawberry-net
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: strawberry-backend-prod
+    restart: always
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      AI_SERVICE_URL: http://ai-service:8000
+      UPLOAD_DIR: /app/storage/uploads
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXP_MS: "604800000"
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/strawberry?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.MySQL8Dialect
+      JAVA_OPTS: "-Xms512m -Xmx1024m"
+    volumes:
+      - storage-uploads:/app/storage
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget --spider -q http://localhost:8080/api/v1/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - strawberry-net
+    deploy:
+      resources:
+        limits:
+          memory: 1.5G
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: strawberry-frontend-prod
+    restart: always
+    ports:
+      - "80:80"
+      # - "443:443"   # HTTPS の場合は別途 nginx で SSL 終端
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - strawberry-net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+networks:
+  strawberry-net:
+    driver: bridge
+
+volumes:
+  mysql-data:
+    driver: local
+  storage-uploads:
+    driver: local

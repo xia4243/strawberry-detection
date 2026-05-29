@@ -1,0 +1,12 @@
+# Docker 环境用的配置（被 docker-compose 的 SPRING_PROFILES_ACTIVE=docker 触发）
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: false
+
+cors:
+  allowed-origins: http://localhost:5173,http://frontend
