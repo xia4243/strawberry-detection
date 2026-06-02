@@ -5,7 +5,7 @@
 > [English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
 <p align="center">
-  <img src="./docs/screenshots/hero.png" alt="草莓检测 Hero" width="820">
+  <img src="./docs/screenshots/hero.svg" alt="草莓检测 Hero" width="820">
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 整体架构与领域解耦,只要替换 `ai-service/models/best.pt` 与类别标签,同一套 Vue + Spring Boot + FastAPI + YOLO 技术栈即可适配任意单一领域的物体检测任务(工业品质检、零售货架分析、医学影像等)。
 
-**当前状态:** 早期阶段的作品集项目。端到端功能已全部跑通,但尚未针对生产流量做强化处理。
+**当前状态:** 作品集项目,端到端功能已全部跑通,作为一个完整系统协同运行。面向生产的强化(压测、密钥管理、可观测性)是下一步的自然延伸。
 
 ---
 

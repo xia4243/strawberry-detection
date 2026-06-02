@@ -6,7 +6,7 @@
 
 <p align="center">
   <!-- Replace with hosted GIF / hero image once available -->
-  <img src="./docs/screenshots/hero.png" alt="Strawberry Detection — Hero" width="820">
+  <img src="./docs/screenshots/hero.svg" alt="Strawberry Detection — Hero" width="820">
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 The system is intentionally generic: the same Vue + Spring Boot + FastAPI + YOLO stack can be adapted to any single-domain object-detection task (defect inspection, retail shelf analysis, medical imaging, etc.) by swapping the model weights and class labels.
 
-**Status:** Early-stage portfolio project. APIs and screens are functional end-to-end, but the project is not yet hardened for production traffic.
+**Status:** Portfolio project, functional end-to-end. All APIs and screens work as a cohesive system; production hardening (load testing, secrets management, observability) is the natural next step.
 
 ---
 

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 620" width="1640" height="620" font-family="'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1410"/>
+      <stop offset="1" stop-color="#2a1d16"/>
+    </linearGradient>
+    <radialGradient id="berry" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#f0664a"/>
+      <stop offset="0.5" stop-color="#df4d2f"/>
+      <stop offset="1" stop-color="#b5371d"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#df4d2f"/>
+      <stop offset="1" stop-color="#ff8a5c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1640" height="620" fill="url(#bg)"/>
+  <!-- subtle dot grid -->
+  <g fill="#ffffff" opacity="0.04">
+    <circle cx="120" cy="120" r="3"/><circle cx="240" cy="120" r="3"/><circle cx="360" cy="120" r="3"/>
+    <circle cx="1280" cy="500" r="3"/><circle cx="1400" cy="500" r="3"/><circle cx="1520" cy="500" r="3"/>
+    <circle cx="1340" cy="440" r="3"/><circle cx="1460" cy="440" r="3"/>
+  </g>
+
+  <!-- left: text -->
+  <g transform="translate(110, 150)">
+    <text x="0" y="0" fill="#df4d2f" font-size="26" font-weight="700" letter-spacing="6">SYOLOv8 · FULL-STACK AI WEB APP</text>
+    <text x="0" y="92" fill="#f7f4ee" font-size="78" font-weight="800">Strawberry Detection</text>
+    <text x="0" y="170" fill="#cbbfb4" font-size="34" font-weight="500">イチゴ熟度を 4 段階で自動判定する</text>
+    <text x="0" y="218" fill="#cbbfb4" font-size="34" font-weight="500">Web アプリケーション</text>
+
+    <!-- tech chips -->
+    <g transform="translate(0, 280)" font-size="24" font-weight="600">
+      <g>
+        <rect x="0" y="0" width="118" height="46" rx="23" fill="#ffffff" opacity="0.08"/>
+        <text x="59" y="30" fill="#f7f4ee" text-anchor="middle">Vue 3</text>
+      </g>
+      <g transform="translate(132,0)">
+        <rect x="0" y="0" width="190" height="46" rx="23" fill="#ffffff" opacity="0.08"/>
+        <text x="95" y="30" fill="#f7f4ee" text-anchor="middle">Spring Boot 3</text>
+      </g>
+      <g transform="translate(336,0)">
+        <rect x="0" y="0" width="150" height="46" rx="23" fill="#ffffff" opacity="0.08"/>
+        <text x="75" y="30" fill="#f7f4ee" text-anchor="middle">FastAPI</text>
+      </g>
+      <g transform="translate(500,0)">
+        <rect x="0" y="0" width="138" height="46" rx="23" fill="#ffffff" opacity="0.08"/>
+        <text x="69" y="30" fill="#f7f4ee" text-anchor="middle">YOLOv8</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- right: berry + detection boxes -->
+  <g transform="translate(1180, 310)">
+    <!-- glow -->
+    <circle cx="0" cy="0" r="200" fill="#df4d2f" opacity="0.12"/>
+    <!-- berry body -->
+    <path d="M 0 -120 C 95 -120 150 -55 150 30 C 150 130 70 195 0 195 C -70 195 -150 130 -150 30 C -150 -55 -95 -120 0 -120 Z" fill="url(#berry)"/>
+    <!-- seeds -->
+    <g fill="#ffe6b0" opacity="0.9">
+      <ellipse cx="-55" cy="-40" rx="5" ry="9" transform="rotate(-20 -55 -40)"/>
+      <ellipse cx="0" cy="-55" rx="5" ry="9"/>
+      <ellipse cx="55" cy="-40" rx="5" ry="9" transform="rotate(20 55 -40)"/>
+      <ellipse cx="-70" cy="25" rx="5" ry="9" transform="rotate(-15 -70 25)"/>
+      <ellipse cx="-25" cy="10" rx="5" ry="9"/>
+      <ellipse cx="25" cy="10" rx="5" ry="9"/>
+      <ellipse cx="70" cy="25" rx="5" ry="9" transform="rotate(15 70 25)"/>
+      <ellipse cx="-40" cy="80" rx="5" ry="9" transform="rotate(-10 -40 80)"/>
+      <ellipse cx="10" cy="95" rx="5" ry="9"/>
+      <ellipse cx="55" cy="80" rx="5" ry="9" transform="rotate(10 55 80)"/>
+    </g>
+    <!-- leaf / calyx -->
+    <g fill="#5aa15a">
+      <path d="M 0 -120 L -42 -165 L -10 -135 L 0 -178 L 10 -135 L 42 -165 Z"/>
+    </g>
+    <!-- detection bounding box -->
+    <rect x="-168" y="-138" width="336" height="350" rx="6" fill="none" stroke="url(#accent)" stroke-width="4" stroke-dasharray="2 0"/>
+    <g transform="translate(-168,-172)">
+      <rect x="0" y="0" width="150" height="30" rx="4" fill="#df4d2f"/>
+      <text x="12" y="22" fill="#fff" font-size="20" font-weight="700">FDS 0.94</text>
+    </g>
+  </g>
+
+  <!-- bottom strip: 4 stages -->
+  <g transform="translate(110, 540)" font-size="22" font-weight="600">
+    <text x="0" y="0" fill="#8a7d70" font-size="20" letter-spacing="2">4 RIPENESS STAGES ·</text>
+    <g transform="translate(280, -16)">
+      <circle cx="0" cy="0" r="9" fill="#7fae5a"/><text x="18" y="6" fill="#cbbfb4">FS 結実</text>
+      <circle cx="160" cy="0" r="9" fill="#e8b84a"/><text x="178" y="6" fill="#cbbfb4">TS 転色</text>
+      <circle cx="320" cy="0" r="9" fill="#e0663a"/><text x="338" y="6" fill="#cbbfb4">MS 成熟</text>
+      <circle cx="490" cy="0" r="9" fill="#c2331c"/><text x="508" y="6" fill="#cbbfb4">FDS 完熟</text>
+    </g>
+  </g>
+</svg>
